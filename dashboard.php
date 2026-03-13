@@ -5,6 +5,7 @@ include("config/db.php");
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: auth/login.php");
+
     exit;
 }
 
@@ -31,8 +32,8 @@ $result = mysqli_query($conn, "SELECT * FROM users");
         <th>ID</th>
         <th>Name</th>
         <th>Email</th>
-        <th>Profile</th> <!--- add this -->
-        <th>Action</th>
+        <th>do it again</th> <!--- add this -->
+        <th>do it</th>
     </tr>
 
     <?php while ($row = mysqli_fetch_assoc($result)) { ?>
@@ -41,7 +42,7 @@ $result = mysqli_query($conn, "SELECT * FROM users");
         <!-- $row['email'] -->
         <tr>
             <td> <?php echo $row['id']; ?> </td>
-            <td><?php echo $row['name']; ?></td>
+            <td><?php echo $row['email']; ?></td>
             <td><?php echo $row['email']; ?></td>
             <td>
                 <img src="data:image/jpeg;base64,<?php echo base64_encode($row['image']); ?>" width="80">
